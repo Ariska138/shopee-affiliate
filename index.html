@@ -1,0 +1,551 @@
+<!DOCTYPE html>
+<html lang="id">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Shopee Affiliate Link Generator v2</title>
+  <style>
+    :root {
+      --shopee-orange: #ee4d2d;
+      --shopee-dark: #d03419;
+      --bg-color: #f6f6f6;
+      --card-bg: #ffffff;
+      --text-main: #333333;
+      --text-sub: #777777;
+      --border: #e0e0e0;
+      --info-bg: #e3f2fd;
+      --info-text: #0d47a1;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      background-color: var(--bg-color);
+      color: var(--text-main);
+      margin: 0;
+      padding: 20px;
+      display: flex;
+      justify-content: center;
+    }
+
+    .container {
+      width: 100%;
+      max-width: 600px;
+      background: var(--card-bg);
+      border-radius: 12px;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+      padding: 24px;
+    }
+
+    header {
+      text-align: center;
+      margin-bottom: 24px;
+      border-bottom: 1px solid var(--border);
+      padding-bottom: 16px;
+    }
+
+    h1 {
+      color: var(--shopee-orange);
+      font-size: 22px;
+      margin: 0;
+    }
+
+    p.subtitle {
+      color: var(--text-sub);
+      font-size: 13px;
+      margin-top: 5px;
+    }
+
+    .form-group {
+      margin-bottom: 20px;
+    }
+
+    label {
+      display: block;
+      font-weight: 600;
+      margin-bottom: 8px;
+      font-size: 14px;
+    }
+
+    input,
+    select {
+      width: 100%;
+      padding: 12px;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      font-size: 14px;
+      box-sizing: border-box;
+      transition: border-color 0.2s;
+    }
+
+    input:focus {
+      outline: none;
+      border-color: var(--shopee-orange);
+    }
+
+    /* --- INFO BOX STYLING (NEW) --- */
+    details.info-box {
+      margin-top: 8px;
+      font-size: 13px;
+      color: #555;
+      background: #fafafa;
+      border: 1px solid #eee;
+      border-radius: 6px;
+      overflow: hidden;
+    }
+
+    details.info-box summary {
+      padding: 10px;
+      cursor: pointer;
+      font-weight: 500;
+      list-style: none;
+      /* Hide default arrow */
+      display: flex;
+      align-items: center;
+      color: var(--shopee-orange);
+    }
+
+    details.info-box summary::after {
+      content: '+';
+      margin-left: auto;
+      font-weight: bold;
+    }
+
+    details.info-box[open] summary::after {
+      content: '-';
+    }
+
+    details.info-box .content {
+      padding: 10px 15px 15px 15px;
+      border-top: 1px solid #eee;
+      line-height: 1.5;
+    }
+
+    .info-tag-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      margin-top: 10px;
+    }
+
+    .tag-explain {
+      background: white;
+      padding: 8px;
+      border-radius: 4px;
+      border: 1px solid #eee;
+    }
+
+    .tag-explain strong {
+      color: #333;
+      display: block;
+      font-size: 12px;
+    }
+
+    .tag-explain span {
+      font-size: 11px;
+      color: #777;
+    }
+
+    /* --- END INFO BOX --- */
+
+    .row {
+      display: flex;
+      gap: 12px;
+    }
+
+    .col {
+      flex: 1;
+    }
+
+    .tag-preview {
+      font-size: 12px;
+      color: var(--text-sub);
+      background: #f9f9f9;
+      padding: 8px;
+      border-radius: 6px;
+      margin-top: 5px;
+      font-family: monospace;
+      border-left: 3px solid var(--shopee-orange);
+    }
+
+    .result-area {
+      background: #fff5f2;
+      border: 1px dashed var(--shopee-orange);
+      padding: 20px;
+      border-radius: 8px;
+      margin-top: 30px;
+    }
+
+    .result-label {
+      color: var(--shopee-orange);
+      font-weight: bold;
+      font-size: 12px;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      margin-bottom: 10px;
+    }
+
+    textarea#finalLink {
+      width: 100%;
+      height: 80px;
+      border: 1px solid #ffccbc;
+      border-radius: 6px;
+      padding: 10px;
+      font-size: 13px;
+      color: #555;
+      resize: none;
+      background: #fff;
+      box-sizing: border-box;
+    }
+
+    .btn-group {
+      display: flex;
+      gap: 10px;
+      margin-top: 10px;
+    }
+
+    button {
+      flex: 1;
+      padding: 12px;
+      border: none;
+      border-radius: 8px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background 0.2s;
+    }
+
+    .btn-copy {
+      background-color: var(--shopee-orange);
+      color: white;
+    }
+
+    .btn-copy:hover {
+      background-color: var(--shopee-dark);
+    }
+
+    .btn-reset {
+      background-color: #f0f0f0;
+      color: #555;
+    }
+
+    .btn-reset:hover {
+      background-color: #e0e0e0;
+    }
+
+    .badge {
+      display: inline-block;
+      padding: 2px 6px;
+      background: #eee;
+      border-radius: 4px;
+      font-size: 10px;
+      color: #666;
+      margin-left: 5px;
+    }
+
+    /* Highlight text inside instructions */
+    code {
+      background: #eee;
+      padding: 2px 4px;
+      border-radius: 3px;
+      font-family: monospace;
+      color: #d63031;
+    }
+  </style>
+</head>
+
+<body>
+
+  <div class="container">
+    <header>
+      <h1>Shopee Link Generator</h1>
+      <p class="subtitle">Buat link affiliate bersih & terlacak otomatis</p>
+    </header>
+
+    <div class="form-group">
+      <div style="display:flex; justify-content:space-between; align-items:center;">
+        <label>1. Affiliate ID <span class="badge">Wajib</span></label>
+        <span id="idStatus" style="font-size:11px; color:green; display:none;">✅ Tersimpan di browser</span>
+      </div>
+
+      <div style="position: relative;">
+        <input type="number" id="affiliateId" placeholder="Contoh: 18345920000" oninput="saveId()"
+          style="padding-right: 40px;">
+        <button onclick="clearId()" title="Hapus ID tersimpan"
+          style="position: absolute; right: 5px; top: 5px; bottom: 5px; width: 30px; background: transparent; color: #999; border: none; font-size: 16px; cursor: pointer;">&times;</button>
+      </div>
+
+      <details class="info-box">
+        <summary>❓ Di mana melihat Affiliate ID saya?</summary>
+        <div class="content">
+          <p><strong>Aplikasi HP:</strong><br>
+            Buka Shopee > Menu <code>Saya</code> > <code>Shopee Affiliate Program</code> > Tab <code>Akun</code>. ID ada
+            di bawah username.</p>
+        </div>
+      </details>
+    </div>
+
+    <div class="form-group">
+      <label>2. Link Produk (Shopee URL) <span class="badge">Wajib</span></label>
+      <input type="text" id="productUrl" placeholder="Paste link produk shopee di sini..." oninput="generate()">
+      <div id="urlFeedback" class="tag-preview" style="display:none; margin-bottom: 8px;">Link bersih terdeteksi.</div>
+
+      <details class="info-box">
+        <summary>❓ Cara ambil Link Produk yang benar</summary>
+        <div class="content">
+          <p>Cara terbaik adalah menyalin link langsung dari <strong>Browser</strong> karena formatnya standar
+            (<code>shopee.co.id/...</code>).</p>
+          <p>Jika dari <strong>Aplikasi HP</strong>: Klik tombol Panah (Share) > <code>Salin Tautan</code>. Link pendek
+            (shp.ee) akan otomatis terdeteksi oleh alat ini, namun disarankan cek link hasil akhirnya.</p>
+        </div>
+      </details>
+    </div>
+
+    <hr style="border: 0; border-top: 1px solid #eee; margin: 24px 0;">
+
+    <label>3. Tracking Tags (Sub ID) <span class="badge">Penting untuk Laporan</span></label>
+
+    <details class="info-box" style="margin-bottom: 15px;">
+      <summary>💡 Apa fungsi Tags ini?</summary>
+      <div class="content">
+        <p>Tags membantu Anda melihat detail penjualan di Laporan Shopee. Isi berurutan agar rapi:</p>
+        <div class="info-tag-grid">
+          <div class="tag-explain">
+            <strong>Source (Sumber)</strong>
+            <span>Twitter, IG, WA, Telegram</span>
+          </div>
+          <div class="tag-explain">
+            <strong>Medium (Tipe)</strong>
+            <span>Thread, Story, Status, Bio</span>
+          </div>
+          <div class="tag-explain">
+            <strong>Campaign</strong>
+            <span>Lebaran, Payday, 12.12</span>
+          </div>
+          <div class="tag-explain">
+            <strong>Custom</strong>
+            <span>Nama Admin, Kode Unik</span>
+          </div>
+        </div>
+      </div>
+    </details>
+
+    <div class="row form-group">
+      <div class="col">
+        <input list="sourceList" id="tagSource" placeholder="Sumber (Source)" oninput="generate()">
+        <datalist id="sourceList">
+          <option value="Twitter">
+          <option value="Instagram">
+          <option value="WhatsApp">
+          <option value="Telegram">
+          <option value="Facebook">
+          <option value="TikTok">
+        </datalist>
+      </div>
+      <div class="col">
+        <input list="mediumList" id="tagMedium" placeholder="Tipe (Medium)" oninput="generate()">
+        <datalist id="mediumList">
+          <option value="Thread">
+          <option value="Story">
+          <option value="Bio Link">
+          <option value="Reels">
+          <option value="Status">
+          <option value="Broadcast">
+        </datalist>
+      </div>
+    </div>
+
+    <div class="row form-group">
+      <div class="col">
+        <input list="campaignList" id="tagCampaign" placeholder="Campaign" oninput="generate()">
+        <datalist id="campaignList">
+          <option value="Payday Sale">
+          <option value="Flash Sale">
+          <option value="Lebaran">
+          <option value="11.11">
+          <option value="Racun Shopee">
+        </datalist>
+      </div>
+      <div class="col">
+        <input type="text" id="tagCustom" placeholder="Manual (Lainnya)" oninput="generate()">
+      </div>
+    </div>
+
+    <div class="tag-preview" id="subIdPreview">Sub ID: (kosong)</div>
+
+    <div class="result-area">
+      <div class="result-label">Link Affiliate Final</div>
+      <textarea id="finalLink" readonly onclick="this.select()"></textarea>
+
+      <div class="btn-group">
+        <button class="btn-reset" onclick="resetForm()">Reset</button>
+        <button class="btn-copy" onclick="copyLink()" id="btnCopy">Salin Link</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // --- LOGIC JAVASCRIPT ---
+
+    // 1. Load ID from LocalStorage on Startup
+    // Update fungsi saveId untuk memunculkan teks "Tersimpan"
+    function saveId() {
+      const id = document.getElementById('affiliateId').value;
+      localStorage.setItem('shopee_aff_id', id);
+
+      // Visual feedback
+      const status = document.getElementById('idStatus');
+      if (id) {
+        status.style.display = 'inline';
+        status.innerText = '✅ Tersimpan';
+      } else {
+        status.style.display = 'none';
+      }
+
+      generate(); // Regenerate link
+    }
+
+    // Fungsi baru untuk menghapus ID
+    function clearId() {
+      localStorage.removeItem('shopee_aff_id');
+      document.getElementById('affiliateId').value = '';
+      document.getElementById('idStatus').style.display = 'none';
+      generate();
+    }
+
+    // Update window.onload agar status muncul saat pertama buka
+    window.onload = function () {
+      const savedId = localStorage.getItem('shopee_aff_id');
+      if (savedId) {
+        document.getElementById('affiliateId').value = savedId;
+        document.getElementById('idStatus').style.display = 'inline';
+      }
+    }
+
+    // 3. Helper: Sanitize Strings for URL
+    function sanitize(str) {
+      if (!str) return '';
+      return str.trim().toLowerCase().replace(/\s+/g, '_').replace(/[^a-z0-9_]/g, '');
+    }
+
+    // 4. Helper: Clean Product URL
+    function cleanProductUrl(url) {
+      try {
+        if (url.includes('shp.ee') || url.includes('shope.ee')) {
+          document.getElementById('urlFeedback').style.display = 'block';
+          document.getElementById('urlFeedback').innerText = '⚠️ Shortlink terdeteksi. Hasil mungkin perlu dicek manual.';
+          document.getElementById('urlFeedback').style.color = '#d03419';
+          document.getElementById('urlFeedback').style.background = '#ffebee';
+          return url;
+        }
+
+        const urlObj = new URL(url);
+
+        // Cek apakah ini link produk standar (ada pola -i.shopID.productID)
+        const isProduct = /-i\.\d+\.\d+/.test(urlObj.pathname);
+
+        if (isProduct) {
+          document.getElementById('urlFeedback').style.display = 'block';
+          document.getElementById('urlFeedback').innerText = '✅ Link produk valid & dibersihkan.';
+          document.getElementById('urlFeedback').style.color = 'green';
+          document.getElementById('urlFeedback').style.background = '#e8f5e9';
+          return urlObj.origin + urlObj.pathname;
+        }
+
+        document.getElementById('urlFeedback').style.display = 'none';
+        return url;
+      } catch (e) {
+        return url;
+      }
+    }
+
+    // 5. MAIN GENERATOR FUNCTION
+    function generate() {
+      const affiliateId = document.getElementById('affiliateId').value;
+      const originalUrl = document.getElementById('productUrl').value;
+
+      // Ambil Tags
+      const tags = [
+        document.getElementById('tagSource').value,
+        document.getElementById('tagMedium').value,
+        document.getElementById('tagCampaign').value,
+        document.getElementById('tagCustom').value
+      ];
+
+      // 1. Build Sub ID String
+      const cleanTags = tags
+        .map(t => sanitize(t))
+        .filter(t => t !== '');
+
+      const subIdString = cleanTags.join('-');
+
+      // Update Preview Text
+      const previewEl = document.getElementById('subIdPreview');
+      previewEl.innerText = subIdString ? `Sub ID: ${subIdString}` : 'Sub ID: (kosong)';
+
+      // Visual feedback for Sub ID
+      if (subIdString) {
+        previewEl.style.borderColor = "#4caf50";
+        previewEl.style.color = "#2e7d32";
+      } else {
+        previewEl.style.borderColor = "#ee4d2d";
+        previewEl.style.color = "#777";
+      }
+
+      // 2. Validation
+      if (!affiliateId || !originalUrl) {
+        document.getElementById('finalLink').value = "Menunggu ID dan Link Produk...";
+        return;
+      }
+
+      // 3. Clean & Encode URL
+      const cleanUrl = cleanProductUrl(originalUrl);
+      const encodedUrl = encodeURIComponent(cleanUrl);
+
+      // 4. Construct Final Link
+      const baseDomain = "https://s.shopee.co.id/an_redir";
+
+      let finalUrl = `${baseDomain}?origin_link=${encodedUrl}&affiliate_id=${affiliateId}`;
+
+      if (subIdString) {
+        finalUrl += `&sub_id=${subIdString}`;
+      }
+
+      document.getElementById('finalLink').value = finalUrl;
+    }
+
+    // 6. Copy Function
+    function copyLink() {
+      const copyText = document.getElementById("finalLink");
+      if (!copyText.value || copyText.value.startsWith("Menunggu")) return;
+
+      copyText.select();
+      copyText.setSelectionRange(0, 99999);
+      navigator.clipboard.writeText(copyText.value);
+
+      const btn = document.getElementById('btnCopy');
+      const originalText = btn.innerText;
+
+      btn.innerText = "Disalin! ✅";
+      btn.style.background = "#4caf50";
+
+      setTimeout(() => {
+        btn.innerText = originalText;
+        btn.style.background = "";
+      }, 2000);
+    }
+
+    // 7. Reset Function
+    function resetForm() {
+      document.getElementById('productUrl').value = '';
+      document.getElementById('tagSource').value = '';
+      document.getElementById('tagMedium').value = '';
+      document.getElementById('tagCampaign').value = '';
+      document.getElementById('tagCustom').value = '';
+      document.getElementById('urlFeedback').style.display = 'none';
+      generate();
+    }
+  </script>
+
+</body>
+
+</html>
